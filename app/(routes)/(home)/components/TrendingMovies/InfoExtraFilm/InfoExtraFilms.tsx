@@ -1,0 +1,39 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { InfoExtraFilmProps } from "./InfoExtraFilm.types";
+import { ActionsButtonsFilm } from "@/components/Shared/ActionsButtonsFilm";
+import { ChapterInfo } from "@/components/Shared/ChapterInfo";
+import { FilmGenres } from "@/components/Shared/FilmGenres";
+
+const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
+
+export function InfoExtraFilms(props: InfoExtraFilmProps) {
+  const { movies } = props;
+
+  return (
+    <div
+      className="opacity-0 absolute top-0 transition-all duration-300 z-50 invisible sm:visible delay-300 w-full bg-zinc-900 rounded-lg scale-0 
+ group-hover:lg:scale-150 group-hover:md:scale-150 
+ group-hover:-translate-y-[5vw]
+ group-hover:opacity-100"
+    >
+      <div className="aspect-video">
+        <ReactPlayer
+          url={movies.trailerVideo}
+          loop={true}
+          width="100%"
+          height="100%"
+          playing={true}
+          muted={true}
+          controls={true}
+        />
+      </div>
+      <div className="p-4 shadow-lg">
+        <ActionsButtonsFilm idFilm={movies.id} />
+        <ChapterInfo age={movies.age} duration={movies.duration} />
+        <FilmGenres genres={movies.genre} />
+      </div>
+    </div>
+  );
+}

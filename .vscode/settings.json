@@ -1,0 +1,9 @@
+{
+  "prisma.pinToPrisma6": true,
+  "css.lint.unknownAtRules": "ignore",
+  "tailwindCSS.includeLanguages": {
+    "plaintext": "ts",
+    "html": "html",
+    "css": "css"
+  }
+}
